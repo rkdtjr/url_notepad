@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <h1>메모장</h1>
+  <textarea id="note" name="note" rows="60" cols="100" placeholder="글자를 입력하세요"></textarea>
+  <div>
+    <button id="copy">url 복사하기</button>
+  </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(location.search);
+      const text = params.get("note");
+
+      if (text !== null) {
+        document.getElementById("note").value = decodeURIComponent(text);
+      }
+    })
+    const text = document.getElementById("note");
+    const btn = document.getElementById("copy");
+    btn.addEventListener('click', async () => {
+      try {
+        const encoded = encodeURIComponent(text.value);
+        const newurl = `${location.origin}${location.pathname}?note=${encoded}`;
+        await navigator.clipboard.writeText(newurl);
+      }
+      catch (err) {
+        console.log("실패~", err);
+      }
+    });
+  </script>
+</body>
+
+</html>
